@@ -1,0 +1,111 @@
+---
+title: Getting Started with Your Documentation Space
+description: A step-by-step guide to set up your first documentation project and begin organizing content quickly.
+---
+
+## Quickstart Overview
+
+Set up your Yuvraj Rathod Documentation space in minutes. Follow these steps to create a new space, upload documents, and explore the interface. You gain full control over organizing project docs with MDX support, version history, and search.
+
+<Callout kind="tip">
+Use consistent naming for files like `quickstart.mdx` to improve navigation.
+</Callout>
+
+## Create a New Documentation Space
+
+Begin by setting up your space through the dashboard.
+
+<Steps>
+  <Step title="Sign Up or Log In" icon="user">
+    Visit the Yuvraj Rathod Documentation dashboard at `https://docs.yuvrajrathod.com`. Create an account with your email or sign in via GitHub.
+  </Step>
+
+  <Step title="Create Space" icon="plus">
+    Click **New Space**. Enter a name like "My Project Docs" and select a starter template (Blank or MDX Boilerplate).
+  </Step>
+
+  <Step title="Configure Settings" icon="settings">
+    Set your brand color to `#3B82F6`. Enable features like Git sync and search indexing.
+  </Step>
+</Steps>
+
+## Upload Initial Documents
+
+Add your first files using multiple methods.
+
+<Tabs>
+  <Tab title="Web UI" icon="upload">
+    Drag and drop MDX files into the editor. Or click **Upload** and select files from your device.
+
+    <Image
+      src="https://example.com/upload-ui.png"
+      alt="Web UI upload interface"
+      width="800"
+      height="400"
+    />
+  </Tab>
+
+  <Tab title="Git Sync" icon="git-branch">
+    Connect your GitHub repo for automatic sync.
+
+    <CodeGroup tabs="Terminal,CLI">
+      ```bash
+      git remote add docs https://github.com/yuvrajrathod/my-docs.git
+      git push docs main
+      ```
+
+      ```bash
+      npx docs-sync --repo yuvrajrathod/my-docs --branch main
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+Frontmatter in MDX files auto-generates navigation. Always include `title` and `description`.
+</Callout>
+
+## Basic Navigation and Interface Tour
+
+Explore key areas with this overview.
+
+<Columns cols={3}>
+  <Card title="Sidebar" icon="menu" href="/docs/sidebar">
+    Access spaces, files, and settings. Use search for quick jumps.
+  </Card>
+
+  <Card title="Editor" icon="edit-3" href="/docs/editor">
+    Live preview MDX with syntax highlighting. Components like `<Steps>` render instantly.
+  </Card>
+
+  <Card title="Preview" icon="eye" href="/docs/preview">
+    Real-time site preview. Test links and responsive design.
+  </Card>
+</Columns>
+
+| Interface Element | Purpose | Shortcut |
+|-------------------|---------|----------|
+| Sidebar           | Navigation | `Ctrl+B` |
+| Search Bar        | Find docs | `Ctrl+K` |
+| Version History   | Revert changes | `Ctrl+H` |
+
+## Next Steps and Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="Common Upload Issues" default-open="false">
+    If sync fails, check GitHub permissions. Verify file paths use kebab-case like `api-reference.mdx`.
+  </Expandable>
+
+  <Expandable title="Customize Navigation">
+    Edit `nav.yaml` to reorder pages:
+
+    ```yaml
+    - label: Quickstart
+      href: /quickstart
+    - label: API
+      href: /api
+    ```
+  </Expandable>
+</ExpandableGroup>
+
+Publish your space with **Deploy** to share a live URL. Your docs now live at `https://docs.yuvrajrathod.com/my-project`.

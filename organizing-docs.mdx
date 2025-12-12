@@ -1,0 +1,118 @@
+---
+title: Organizing and Managing Your Projects
+description: Learn how to structure, categorize, and maintain your project documentation for optimal accessibility and collaboration.
+---
+
+## Overview
+
+Organize your Yuvraj Rathod Documentation space effectively to improve navigation and team collaboration. Create clear folder structures, apply tags for quick searches, and integrate version control to track changes. Follow these practices to keep your docs scalable and user-friendly.
+
+<Columns cols={3}>
+  <Card title="Folder Hierarchies" icon="folder" href="#">
+    Build intuitive folder trees for projects.
+  </Card>
+  <Card title="Tagging System" icon="tag" href="#">
+    Label docs for efficient discovery.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#">
+    Manage changes with Git integration.
+  </Card>
+</Columns>
+
+## Creating Folders and Hierarchies
+
+Start by planning a logical structure. Use top-level folders for major categories like `guides/`, `api/`, and `changelog/`. Nest subfolders for specifics, such as `guides/quickstart/` and `api/reference/`.
+
+<Steps>
+  <Step title="Plan Your Structure" icon="layout">
+    Sketch a hierarchy on paper or in a tool like Draw.io. Limit depth to three levels to avoid complexity.
+  </Step>
+  <Step title="Create Folders" icon="folder-plus">
+    In your documentation platform, right-click the root and select "New Folder". Name them descriptively, like `user-guides/` or `admin-reference/`.
+  </Step>
+  <Step title="Move Existing Docs" icon="move">
+    Drag and drop files into place. Update any internal links to reflect new paths.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Root] --> B[guides]
+    A --> C[api]
+    A --> D[changelog]
+    B --> E[quickstart]
+    B --> F[advanced]
+    C --> G[endpoints]
+    C --> H[sdk]
+```
+
+<Callout kind="tip">
+  Name folders with hyphens, not spaces: `project-setup` instead of `Project Setup`. This ensures clean URLs.
+</Callout>
+
+## Tagging and Searching Documents
+
+Tags help users find content quickly. Apply labels like `beginner`, `api`, or `security` to each document.
+
+<Tabs>
+  <Tab title="Browser Search" icon="search">
+    Use the global search bar. Combine keywords: `api authentication`.
+  </Tab>
+  <Tab title="Tag Filters" icon="filter">
+    Click the tags panel. Select multiple tags to narrow results, e.g., `feature` + `v2.0`.
+  </Tab>
+  <Tab title="Advanced Query" icon="terminal">
+    Leverage query syntax if supported: `tag:api AND title:users`.
+  </Tab>
+</Tabs>
+
+| Tag Type     | Example Tags              | Use Case                  |
+|--------------|---------------------------|---------------------------|
+| Level       | `beginner`, `advanced`   | Audience targeting       |
+| Category    | `api`, `ui`, `deployment`| Topic grouping           |
+| Status      | `draft`, `published`     | Workflow tracking        |
+
+## Version Control Basics
+
+Integrate Git for tracking changes. Connect your repo to the documentation platform for seamless commits.
+
+<CodeGroup tabs="Initialize,Branching,Commit">
+  ```bash
+  git init
+  git add .
+  git commit -m "Initial docs structure"
+  ```
+  ```bash
+  git checkout -b feature/new-guide
+  # Make changes
+  git checkout main
+  git merge feature/new-guide
+  ```
+  ```bash
+  git add docs/organizing.mdx
+  git commit -m "Add organizing guide"
+  git push origin main
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Git Workflows" default-open="false">
+  Use pull requests for reviews:
+
+  <Steps>
+    <Step title="Create PR">
+      Push your branch and open a PR on GitHub.
+    </Step>
+    <Step title="Review Changes">
+      Comment on diffs and request approvals.
+    </Step>
+    <Step title="Merge">
+      Squash commits and delete the branch.
+    </Step>
+  </Steps>
+</Expandable>
+
+<Callout kind="alert">
+  Always commit descriptive messages. Avoid "Update docs" – use "Add folder hierarchy guide with examples".
+</Callout>
+
+These steps ensure your documentation remains organized, searchable, and versioned for long-term success.

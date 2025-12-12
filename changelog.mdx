@@ -1,0 +1,136 @@
+---
+title: Changelog
+description: A record of updates, new features, and improvements to the Yuvraj Rathod Documentation platform.
+---
+
+## Recent Updates
+
+Stay informed about the latest enhancements, bug fixes, and improvements to Yuvraj Rathod Documentation. You access this changelog to track changes across versions. Each release includes detailed notes on new features, fixes, and breaking changes.
+
+<Update label="2024-10-15" description="v1.3.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added support for custom brand colors, enabling you to set colors like `#3B82F6` for your documentation theme.
+- Introduced real-time collaboration previews for shared docs.
+- New API endpoints for automated changelog generation.
+
+## Improvements
+
+- Enhanced search performance by `>30%` with optimized indexing.
+- Improved mobile responsiveness for all component layouts.
+
+## Bug Fixes
+
+- Fixed parsing errors in nested code blocks within `Tabs` and `Steps`.
+- Resolved icon rendering issues in dark mode.
+
+</Update>
+
+<Update label="2024-09-25" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated `Update` components for streamlined changelog management.
+- Added `ParamField` and `ResponseField` for better API documentation.
+
+## Bug Fixes
+
+- Corrected frontmatter YAML parsing when special characters appear.
+- Fixed Mermaid diagram rendering in sequence diagrams.
+
+## Improvements
+
+- Updated Lucide icon library to latest version for better visuals.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.1.0" tags={["breaking", "feature"]}>
+
+## Breaking Changes
+
+- Removed legacy `<Table>` component; use Markdown tables instead.
+
+## New Features
+
+- Launched core components: `Cards`, `Columns`, `Steps`, and `Tabs`.
+- Enabled MDX v3 compatibility for advanced JSX features.
+
+## Bug Fixes
+
+- Patched attribute quoting issues in JSX components.
+
+</Update>
+
+## Upcoming Features
+
+Discover what's coming next to Yuvraj Rathod Documentation. These previews help you plan integrations and provide feedback.
+
+<Columns cols={3}>
+  <Card title="Advanced Analytics" icon="bar-chart-3" href="/docs/analytics">
+    Track document views and engagement metrics in real-time.
+  </Card>
+  <Card title="AI-Powered Search" icon="search" href="/docs/search">
+    Semantic search with natural language queries.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/docs/versions">
+    Full Git integration for doc versioning.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Follow the GitHub repository at https://github.com/yuvrajrathod/docs for pre-release updates and contribute via pull requests.
+</Callout>
+
+## How to Stay Updated
+
+Follow these steps to ensure you never miss a release.
+
+<Steps>
+  <Step title="Subscribe to Notifications" icon="bell">
+    Enable GitHub notifications for the repository.
+
+    ```bash
+    # Clone the repo
+    git clone https://github.com/yuvrajrathod/docs.git
+    cd docs
+    ```
+  </Step>
+  <Step title="Check RSS Feed" icon="rss">
+    Add `/rss.xml` to your feed reader for automatic changelog updates.
+  </Step>
+  <Step title="Upgrade Your Site" icon="upload">
+    Pull latest changes and redeploy.
+
+    <CodeGroup tabs="npm,yarn">
+    ````bash
+    npm update yuvraj-docs
+    ````
+    ````bash
+    yarn upgrade yuvraj-docs
+    ````
+    </CodeGroup>
+  </Step>
+</Steps>
+
+<ExpandableGroup>
+  <Expandable title="Migration Guide for v1.3.0" default-open="false">
+    Review changes from v1.2.0:
+
+    | Old Syntax | New Syntax |
+    |------------|------------|
+    | `<callout>` | `<Callout kind="info">` |
+    | Single quotes | Double quotes: `title="Text"` |
+
+    Test your docs with the preview flag: `npm run preview`.
+  </Expandable>
+</ExpandableGroup>
+
+<Tabs>
+  <Tab title="By Feature" icon="star">
+    Filter updates by new capabilities introduced.
+  </Tab>
+  <Tab title="By Bug Fix" icon="bug">
+    See resolved issues impacting stability.
+  </Tab>
+</Tabs>

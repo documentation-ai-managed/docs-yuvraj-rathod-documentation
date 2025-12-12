@@ -1,0 +1,128 @@
+---
+title: Customizing Your Documentation Space
+description: Explore options to tailor the documentation platform to fit your branding and workflow needs.
+---
+
+## Overview
+
+Customize Yuvraj Rathod Documentation to match your brand and team requirements. Apply your brand color `{#3B82F6}`, configure user permissions, and integrate custom styles for a seamless experience. Start with simple theme changes and progress to advanced CSS overrides.
+
+<Columns cols={3}>
+  <Card title="Brand Colors" icon="palette" href="#brand-colors">
+    Set primary colors like `{#3B82F6}` for headers and buttons.
+  </Card>
+  <Card title="User Permissions" icon="users" href="#permissions">
+    Control read, write, and admin access for your team.
+  </Card>
+  <Card title="Custom Styles" icon="code" href="#custom-styles">
+    Add CSS and JavaScript for unique layouts.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+  Save changes in your project settings to apply them site-wide. Test in preview mode before publishing.
+</Callout>
+
+## Applying Brand Colors and Themes
+
+Update your documentation theme with custom colors. Use your brand color `{#3B82F6}` for accents.
+
+<Steps>
+  <Step title="Access Settings" icon="settings">
+    Navigate to **Project Settings** > **Theme**.
+  </Step>
+  <Step title="Set Primary Color" icon="palette">
+    Enter `{#3B82F6}` in the **Primary Color** field.
+  </Step>
+  <Step title="Configure Secondary" icon="droplets">
+    Choose a complementary shade, like `{#1D4ED8}`, for secondary elements.
+  </Step>
+  <Step title="Preview and Save" icon="eye">
+    Preview changes and click **Save Theme**.
+  </Step>
+</Steps>
+
+```json
+{
+  "theme": {
+    "primary": "#3B82F6",
+    "secondary": "#1D4ED8",
+    "background": "#FFFFFF"
+  }
+}
+```
+
+## Setting User Permissions
+
+Manage team access with role-based permissions. Define roles to control editing and viewing.
+
+<Tabs>
+  <Tab title="Admin" icon="shield">
+    Full access: edit pages, manage users, publish changes.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    Edit and preview pages, no user management.
+  </Tab>
+  <Tab title="Viewer" icon="eye">
+    Read-only access to documentation.
+  </Tab>
+</Tabs>
+
+| Role    | Edit Pages | Manage Users | Publish |
+|---------|------------|--------------|---------|
+| Admin   | Yes       | Yes         | Yes    |
+| Editor  | Yes       | No          | No     |
+| Viewer  | No        | No          | No     |
+
+Invite users via email and assign roles in the **Team** tab.
+
+## Integrating Custom Styles
+
+Add custom CSS and JavaScript for advanced customization. Target components like navigation or cards.
+
+<CodeGroup tabs="CSS,JavaScript">
+  ```css
+  :root {
+    --brand-primary: #3B82F6;
+  }
+
+  .navbar {
+    background-color: var(--brand-primary);
+  }
+
+  .card {
+    border-left: 4px solid var(--brand-primary);
+  }
+  ```
+  ```javascript
+  // Custom script for enhanced navigation
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.navbar');
+    nav.style.backgroundColor = '#3B82F6';
+  });
+  ```
+</CodeGroup>
+
+<ExpandableGroup>
+  <Expandable title="Advanced CSS Variables" default-open="false">
+    Override Tailwind variables in your `tailwind.config.js`:
+
+    ```javascript
+    module.exports = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+          },
+        },
+      },
+    };
+    ```
+
+    Rebuild your site after changes.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="info">
+  Custom styles apply after a site rebuild. Use browser dev tools to test selectors like `.navbar` or `nav`.
+</Callout>
